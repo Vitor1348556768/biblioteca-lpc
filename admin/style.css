@@ -1,0 +1,367 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f2f2f2;
+    color: #222;
+}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(90deg, #ff0000, #b80000);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+}
+
+nav a.whats {
+    background: #25d366;
+    color: #fff;
+}
+
+nav a.whats:hover {
+    background: #1fb457;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: #fff;
+    font-size: 18px;
+}
+
+/* Conteúdo principal */
+main {
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 90px; /* espaço para o rodapé fixo */
+}
+
+h1, h2, h3 {
+    color: #ff0000;
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.5;
+}
+
+/* Lista de livros */
+.lista-livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.card-livro {
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #d3d3d3;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-livro h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #b80000;
+}
+
+.card-livro p {
+    margin: 3px 0;
+    font-size: 14px;
+}
+
+.card-livro:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* Capa do livro */
+.capa-livro {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: #e0e0e0;
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 8px;
+    transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+    background: #ff0000;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #d30000;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(211,0,0,0.35);
+}
+
+.btn-sec {
+    background: #ffffff;
+    color: #444;
+    border: 1px solid #b8b8b8;
+}
+
+.btn-sec:hover {
+    background: #f0f0f0;
+}
+
+/* Formulários de login/registro */
+.form-auth {
+    max-width: 400px;
+    margin: 10px auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form-auth label {
+    font-size: 14px;
+    color: #444;
+}
+
+.form-auth input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.form-auth input:focus {
+    outline: none;
+    border-color: #ff0000;
+    box-shadow: 0 0 0 2px rgba(255,0,0,0.15);
+}
+
+.form-busca {
+    margin-bottom: 15px;
+}
+
+.form-busca input[type="text"] {
+    padding: 8px;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+    width: 250px;
+    max-width: 100%;
+}
+
+.form-busca input[type="text"]:focus {
+    outline: none;
+    border-color: #ff0000;
+    box-shadow: 0 0 0 2px rgba(255,0,0,0.12);
+}
+
+/* Lista de categorias */
+.lista-categorias {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+
+.lista-categorias li {
+    margin: 5px 0;
+}
+
+.lista-categorias a {
+    color: #ff0000;
+    text-decoration: none;
+}
+
+.lista-categorias a:hover {
+    text-decoration: underline;
+}
+
+/* Tabelas admin */
+.table-admin {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-admin th, .table-admin td {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.table-admin th {
+    background: #b8b8b8;
+    color: #111;
+    text-align: left;
+}
+
+.table-admin tr:nth-child(even) {
+    background: #f7f7f7;
+}
+
+/* Dashboard admin */
+.admin-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.card-admin {
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #d3d3d3;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card-admin h2 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    color: #b80000;
+}
+
+.card-admin p {
+    margin: 3px 0;
+}
+
+/* Leitor de livros */
+.reader-frame {
+    width: 100%;
+    height: 70vh;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.reader-text, .reader-html {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #d3d3d3;
+    max-height: 70vh;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+/* Mensagens */
+.msg-erro {
+    color: #c00;
+    font-size: 14px;
+}
+
+/* Rodapé fixo */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    text-align: center;
+    background: #3c3c3c;
+    border-top: 1px solid #b8b8b8;
+    font-size: 13px;
+    color: #ffffff;
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.2);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        align-items: center;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        background: linear-gradient(90deg, #ff0000, #b80000);
+        width: 100%;
+        margin-top: 10px;
+        padding-bottom: 8px;
+    }
+
+    body.nav-open nav {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    main {
+        padding: 15px;
+        padding-bottom: 90px;
+    }
+}
